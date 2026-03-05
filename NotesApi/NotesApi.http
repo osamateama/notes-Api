@@ -1,0 +1,54 @@
+@baseUrl = https://localhost:7237
+
+###
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "Osama",
+  "password": "Password123!"
+}
+
+### 
+# @name login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "Osama",
+  "password": "Password123!"
+}
+
+###
+GET {{baseUrl}}/api/notes
+Authorization: Bearer {{login.response.body.token}}
+
+### 4. إضافة ملاحظة
+POST {{baseUrl}}/api/notes
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "title": "New Note",
+  "content": "This is a new note."
+}
+
+###
+PUT {{baseUrl}}/api/notes/1
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "title": "Updated Title",
+  "content": "Updated Content"
+}
+
+### 
+DELETE {{baseUrl}}/api/notes/1
+Authorization: Bearer {{login.response.body.token}}
+
+### 
+POST {{baseUrl}}/api/auth/refresh-token
+Content-Type: application/json
+
+"{{login.response.body.refreshToken}}"
